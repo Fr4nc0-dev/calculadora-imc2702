@@ -1,65 +1,163 @@
-import Image from "next/image";
+"use client";
+import Button from "@/components/Button";
+import Card from "@/components/Card";
+import Title from "@/components/Title";
+import { ArrowsClockwiseIcon, CalculatorIcon } from "@phosphor-icons/react/dist/ssr";
+import { useState } from "react";
+
 
 export default function Home() {
+  const [weight, setWeight] = useState(null);
+  const [height, setHeight] = useState(null);
+
+  const [imc, setImc] = useState(0);
+
+  function calculateIMC() {
+    const result = weight / ((height / 100) ** 2);
+    setImc(result.toFixed(2));
+  }
+
+  function reset() {
+    setImc(0);
+    setWeight(0);
+    setHeight(0);
+  }
+
+console.log(imc);
+
+console.log(weight);
+console.log(height);
+
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="flex min-h-screen items-center justify-center bg-[#1C181C] text-white">
+      {/* Card */}
+      <Card>
+        {/* Esquerda */}
+        <section className="flex flex-col items-center p-10 w-1/2">
+          {/* Titulo */}
+          <div className="text-center mb-8">
+
+            <Title size="3xl" color="text-white" row={true}> 
+              Calculadora <Title size="3xl" color="text-[#D4944C]">IMC</Title>
+            </Title>
+
+            <p className="text-sm text-gray-500 mt-1">Índice de Massa Corporal</p>
+          </div>
+
+          {/* Circulo IMC */}
+          <div className="relative flex items-center justify-center mb-6">
+            <svg width="180" height="180" viewBox="0 0 180 180">
+              <circle
+                cx="90"
+                cy="90"
+                r="78"
+                fill="none"
+                stroke="#2A2A32"
+                strokeWidth="8"
+              />
+              <circle
+                cx="90"
+                cy="90"
+                r="78"
+                fill="none"
+                stroke="#4A4A52"
+                strokeWidth="8"
+                strokeDasharray="490"
+                strokeDashoffset="245"
+                strokeLinecap="round"
+                transform="rotate(-90 90 90)"
+              />
+            </svg>
+            <div className="absolute flex flex-col items-center">
+              <span className="text-2xl font-bold text-gray-400">{imc}</span>
+              <span className="text-sm text-gray-500 mt-1">IMC</span>
+            </div>
+          </div>
+
+          {/* Status */}
+          <p className="text-gray-500 mb-8">—</p>
+
+          {/* Legenda */}
+          <div className="w-full space-y-4 mt-auto">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="w-3 h-3 rounded-full bg-sky-400"></span>
+                <p className="text-sm">Abaixo do peso</p>
+              </div>
+              <p className="text-sm text-gray-400">{"<"} 18.5</p>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="w-3 h-3 rounded-full bg-green-500"></span>
+                <p className="text-sm">Peso normal</p>
+              </div>
+              <p className="text-sm text-gray-400">18.5 — 24.9</p>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <p className="text-sm">Sobrepeso</p>
+              </div>
+              <p className="text-sm text-gray-400">25.0 — 29.9</p>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="w-3 h-3 rounded-full bg-red-500"></span>
+                <p className="text-sm">Obesidade</p>
+              </div>
+              <p className="text-sm text-gray-400">≥ 30.0</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Direita */}
+        <section className="flex flex-col justify-center p-10 w-1/2">
+          <h2 className="text-xl font-bold mb-1">Seus dados</h2>
+          <p className="text-sm text-gray-500 mb-8">Informe peso e altura para calcular</p>
+
+          {/* Peso */}
+          <div className="mb-6">
+            <label className="text-sm font-semibold mb-2 block">Peso (kg)</label>
+            <input
+            onChange={(ev) => setWeight(ev.target.value)}
+              type="text"
+              value={weight}
+              placeholder="Ex: 70"
+              className="w-full bg-[#2A2A32] border border-gray-600 rounded-full px-5 py-3 text-sm text-gray-300 placeholder-gray-500 outline-none focus:border-[#D4944C] transition"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+          </div>
+
+          {/* Altura */}
+          <div className="mb-8">
+            <label className="text-sm font-semibold mb-2 block">Altura (cm)</label>
+            <input
+            onChange={(ev) => setHeight(ev.target.value)}
+              type="text"
+              value={height}
+              placeholder="Ex: 175"
+              className="w-full bg-[#2A2A32] border border-gray-600 rounded-full px-5 py-3 text-sm text-gray-300 placeholder-gray-500 outline-none focus:border-[#D4944C] transition"
+            />
+          </div>
+
+          {/* Botoes */}
+          <div className="flex items-center gap-3">
+
+            <Button onClick={() => calculateIMC()}>
+              <CalculatorIcon size={24} />
+              Calcular
+            </Button>        
+              
+            <Button onClick={() => reset()}>
+              <ArrowsClockwiseIcon size={24} />
+            </Button>  
+            
+          </div>
+        </section>
+      </Card>
     </div>
   );
 }
